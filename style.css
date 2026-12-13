@@ -1,0 +1,75 @@
+:root {
+  --bg: #faf7f2;
+  --text: #222;
+  --muted: #6b645c;
+  --accent: #c2562f;
+  --line: #e6dfd5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 18px/1.7 "Space Grotesk", system-ui, sans-serif;
+}
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+h1, h2, h3, .name {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+
+/* nav */
+header .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 28px; }
+.name { font-size: 20px; color: var(--text); text-decoration: none; }
+nav a { color: var(--text); text-decoration: none; margin-left: 28px; }
+nav a:hover, nav a[aria-current] { color: var(--accent); }
+
+/* home hero */
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; padding: 56px 0 88px; }
+.hero h1 { font-size: clamp(44px, 7vw, 76px); margin: 0 0 20px; }
+.hero .lead { font-size: 22px; color: var(--muted); margin: 0; }
+.hero img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+
+/* text sections */
+section { padding: 0 0 72px; }
+.prose { max-width: 680px; }
+.prose p { margin: 0 0 1.2em; }
+h2 { font-size: 30px; margin: 0 0 24px; }
+h3 { font-size: 21px; margin: 0; }
+.more { font-weight: 600; text-decoration: none; }
+.meta { color: var(--muted); font-size: 16px; margin: 4px 0 12px; }
+ul { padding-left: 1.2em; margin: 0; }
+li { margin-bottom: 6px; }
+
+/* about header */
+.page-head { display: grid; grid-template-columns: 1fr 280px; gap: 56px; align-items: end; padding: 56px 0 64px; }
+.page-head h1 { font-size: clamp(38px, 6vw, 56px); margin: 0 0 16px; }
+.page-head p { color: var(--muted); font-size: 20px; margin: 0; }
+.page-head img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; }
+
+/* projects list */
+.project { padding: 32px 0; border-top: 1px solid var(--line); max-width: 760px; }
+.project p { margin: 8px 0; }
+
+/* location + contact block */
+footer { border-top: 1px solid var(--line); padding: 56px 0 72px; }
+footer .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+footer h3 { font-size: 16px; font-family: inherit; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+footer p { margin: 0; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  header .wrap { flex-direction: column; gap: 12px; }
+  nav a { margin: 0 12px; }
+  .hero, .page-head { grid-template-columns: 1fr; gap: 36px; padding-top: 24px; }
+  .page-head img { max-width: 280px; }
+  footer .wrap { grid-template-columns: 1fr; }
+}
