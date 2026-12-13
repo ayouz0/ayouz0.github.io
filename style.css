@@ -73,3 +73,10 @@ footer p { margin: 0; }
   .page-head img { max-width: 280px; }
   footer .wrap { grid-template-columns: 1fr; }
 }
+
+/* coloured top band with a wavy bottom edge, like holdencasey.com */
+.band { background: #efe2d0; }
+.band .hero, .band .page-head { padding-bottom: 40px; }
+.wave { display: block; width: 100%; height: 6vw; min-height: 32px; }
+.wave path { fill: var(--bg); }
+main > section:first-child { padding-top: 24px; }
