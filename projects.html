@@ -26,7 +26,7 @@
     <div class="page-head">
       <div>
         <h1>Projects</h1>
-        <p>Things I've built, from a shell in C to a full-stack web platform.</p>
+        <p>Things I've built, from a shell in C to a model that predicts when planes land.</p>
       </div>
       <img src="images/night.jpg" alt="Ayoub standing under trees lit by a street lamp at night">
     </div>
@@ -37,6 +37,34 @@
   <main class="wrap">
 
     <section>
+      <div class="project">
+        <h3>atlas skies</h3>
+        <p>A live map of the sky over Morocco and the Canary Islands that predicts when each plane heading to the islands will land, from nothing but its ADS-B position. Trained on 682 landings pulled from a day of adsb.lol history at a time (3 GB, streamed without touching the disk). On a day it never saw, the prediction is off by 1.2 minutes on average, against 7.1 for distance divided by speed.</p>
+        <img class="shot" src="images/projects/atlas-skies.jpg" alt="Dark map of Morocco and the Canary Islands with aircraft arrows and a list of predicted landing times" loading="lazy">
+        <p class="meta">Python · scikit-learn · ADS-B · SVG · GitHub Actions</p>
+        <a href="https://github.com/ayouz0/atlas-skies">GitHub →</a>
+      </div>
+      <div class="project">
+        <h3>flaky-or-real</h3>
+        <p>A test failed: is the code broken or is the test flaky? I built a dataset of 1,320 labelled failures by running a flaky test suite 1,840 times against healthy code and 90 planted bugs, then a classifier and a CLI that reads Vitest reports. The write-up is honest about what didn't work: a text model scored 94.7% on validation and 55.8% on unseen tests, and grouped cross-validation is what caught it.</p>
+        <img class="shot" src="images/projects/flaky-or-real.jpg" alt="Histogram of the model's flaky score for real bugs and flaky tests, with the probably-flaky threshold" loading="lazy">
+        <p class="meta">Python · scikit-learn · TypeScript · Vitest · GitHub Actions</p>
+        <a href="https://github.com/ayouz0/flaky-or-real">GitHub →</a>
+      </div>
+      <div class="project">
+        <h3>honeypot-lab</h3>
+        <p>A fake Ubuntu server that lets attackers in, records everything they type without ever running it, and tags each session (brute force, recon, malware dropper, crypto miner, persistence). Events go through Grafana Alloy into Loki and Prometheus, with a Grafana dashboard on top. Deployed with Terraform on Oracle Cloud's Always Free tier, in a locked-down container (read-only, no capabilities, non-root).</p>
+        <img class="shot" src="images/projects/honeypot-lab.jpg" alt="Grafana dashboard of the honeypot: login attempts, session tags, top passwords and live commands" loading="lazy">
+        <p class="meta">Python · asyncssh · Docker · Grafana · Loki · Prometheus · Terraform · OCI · GitHub Actions</p>
+        <a href="https://github.com/ayouz0/honeypot-lab">GitHub →</a>
+      </div>
+      <div class="project">
+        <h3>snapdiff</h3>
+        <p>Visual regression testing: screenshots every page at every viewport with Playwright, compares it with the approved baseline, groups the changed pixels into boxes and shows them in a review page where you approve or reject. The demo site has four planted UI bugs and CI fails if one slips through.</p>
+        <img class="shot" src="images/projects/snapdiff.jpg" alt="snapdiff review page showing a baseline, the current screenshot with the changes boxed in red, and the pixel diff" loading="lazy">
+        <p class="meta">TypeScript · Playwright · pixelmatch · Node.js · GitHub Actions</p>
+        <a href="https://github.com/ayouz0/snapdiff">GitHub →</a>
+      </div>
       <div class="project">
         <h3>Incident Lifecycle Manager</h3>
         <p>An incident lifecycle platform.</p>
