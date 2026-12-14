@@ -82,33 +82,3 @@ footer .credit { margin-top: 12px; font-size: 14px; color: var(--muted); max-wid
 .wave path { fill: var(--bg); }
 main > section:first-child { padding-top: 24px; }
 .shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); margin: 12px 0 4px; display: block; }
-
-/* projects page: css-only parallax. body is the scroller with a 1px perspective,
-   so anything pushed back with translateZ(-1px) moves at half speed */
-html:has(body.parallax) { height: 100%; overflow: hidden; }
-body.parallax { height: 100%; overflow-x: hidden; overflow-y: scroll; perspective: 1px; transform-style: preserve-3d; }
-.parallax-main { transform-style: preserve-3d; }
-.p-hero {
-  position: relative; transform-style: preserve-3d;
-  min-height: 80vh; padding: 0;
-  display: grid; place-items: center; text-align: center;
-}
-/* scale 2 cancels the shrink from translateZ(-1px), the extra .3 hides the gaps at the edges */
-.p-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(rgba(30, 20, 14, .6), rgba(30, 20, 14, .6)), var(--img) center / cover;
-  transform: translateZ(-1px) scale(2.3);
-}
-.p-title { color: var(--bg); padding: 0 24px; }
-.p-title h2 { font-size: clamp(40px, 7vw, 84px); margin: 0 0 12px; }
-.p-title span { font-size: 20px; opacity: .85; }
-/* solid background so the pushed-back images can't show through */
-.p-body, body.parallax footer, body.parallax .band { position: relative; background: var(--bg); }
-body.parallax .band { background: #efe2d0; }
-.p-body { padding: 56px 0 80px; }
-.p-body .wrap > p, .p-body .wrap > .shot { max-width: 760px; }
-.p-body .project:first-of-type { border-top: 0; }
-
-@media (prefers-reduced-motion: reduce) {
-  .p-hero::before { transform: none; }
-}
