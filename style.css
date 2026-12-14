@@ -82,3 +82,8 @@ footer .credit { margin-top: 12px; font-size: 14px; color: var(--muted); max-wid
 .wave path { fill: var(--bg); }
 main > section:first-child { padding-top: 24px; }
 .shot { width: 100%; border-radius: 10px; border: 1px solid var(--line); margin: 12px 0 4px; display: block; }
+.narrow { max-width: 760px; }
+.shot { cursor: zoom-in; }
+#zoom { border: 0; padding: 0; background: none; max-width: 96vw; max-height: 96vh; cursor: zoom-out; }
+#zoom::backdrop { background: rgba(20, 14, 10, .85); }
+#zoom img { display: block; max-width: 96vw; max-height: 96vh; border-radius: 8px; }

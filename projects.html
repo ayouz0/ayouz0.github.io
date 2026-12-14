@@ -34,15 +34,15 @@
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C180,90 360,90 540,50 C720,10 900,0 1080,35 C1260,70 1350,70 1440,55 L1440,90 L0,90 Z"/></svg>
   </div>
 
-  <main class="wrap">
+  <main class="wrap narrow">
 
     <section>
       <div class="project">
-        <h3>atlas skies</h3>
-        <p>Predicts when planes flying to the Canary Islands will land, using their live position data. It shows them on a map of Morocco and the Canaries. On a day it hadn't seen, it was off by about a minute on average.</p>
-        <img class="shot" src="images/projects/atlas-skies.jpg" alt="Dark map of Morocco and the Canary Islands with aircraft arrows and a list of predicted landing times" loading="lazy">
-        <p class="meta">Python · scikit-learn · ADS-B · SVG · GitHub Actions</p>
-        <a href="https://github.com/ayouz0/atlas-skies">GitHub →</a>
+        <h3>snapdiff</h3>
+        <p>Takes screenshots of a website with Playwright and compares them to approved ones, so you catch UI changes before they ship. You review the differences on a small web page and approve or reject them.</p>
+        <img class="shot" src="images/projects/snapdiff.jpg" alt="snapdiff review page showing a baseline, the current screenshot with the changes boxed in red, and the pixel diff" loading="lazy">
+        <p class="meta">TypeScript · Playwright · pixelmatch · Node.js · GitHub Actions</p>
+        <a href="https://github.com/ayouz0/snapdiff">GitHub →</a>
       </div>
       <div class="project">
         <h3>flaky-or-real</h3>
@@ -59,11 +59,11 @@
         <a href="https://github.com/ayouz0/honeypot-lab">GitHub →</a>
       </div>
       <div class="project">
-        <h3>snapdiff</h3>
-        <p>Takes screenshots of a website with Playwright and compares them to approved ones, so you catch UI changes before they ship. You review the differences on a small web page and approve or reject them.</p>
-        <img class="shot" src="images/projects/snapdiff.jpg" alt="snapdiff review page showing a baseline, the current screenshot with the changes boxed in red, and the pixel diff" loading="lazy">
-        <p class="meta">TypeScript · Playwright · pixelmatch · Node.js · GitHub Actions</p>
-        <a href="https://github.com/ayouz0/snapdiff">GitHub →</a>
+        <h3>atlas skies</h3>
+        <p>Predicts when planes flying to the Canary Islands will land, using their live position data. It shows them on a map of Morocco and the Canaries. On a day it hadn't seen, it was off by about a minute on average.</p>
+        <img class="shot" src="images/projects/atlas-skies.jpg" alt="Dark map of Morocco and the Canary Islands with aircraft arrows and a list of predicted landing times" loading="lazy">
+        <p class="meta">Python · scikit-learn · ADS-B · SVG · GitHub Actions</p>
+        <a href="https://github.com/ayouz0/atlas-skies">GitHub →</a>
       </div>
       <div class="project">
         <h3>Incident Lifecycle Manager</h3>
@@ -85,6 +85,18 @@
       </div>
     </section>
   </main>
+
+  <dialog id="zoom" aria-label="Enlarged screenshot"><img alt=""></dialog>
+  <script>
+    // click a screenshot to see it big, click anywhere or press esc to close
+    const zoom = document.getElementById('zoom');
+    document.querySelectorAll('.shot').forEach(img => img.addEventListener('click', () => {
+      zoom.querySelector('img').src = img.src;
+      zoom.querySelector('img').alt = img.alt;
+      zoom.showModal();
+    }));
+    zoom.addEventListener('click', () => zoom.close());
+  </script>
 
   <footer id="contact">
     <div class="wrap">
