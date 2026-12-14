@@ -64,6 +64,7 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 72px; }
 footer .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 footer h3 { font-size: 16px; font-family: inherit; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
 footer p { margin: 0; }
+footer .credit { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 30ch; }
 
 @media (max-width: 760px) {
   body { font-size: 17px; }
