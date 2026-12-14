@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="parallax">
   <div class="band">
   <header>
     <div class="wrap">
@@ -34,37 +34,71 @@
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C180,90 360,90 540,50 C720,10 900,0 1080,35 C1260,70 1350,70 1440,55 L1440,90 L0,90 Z"/></svg>
   </div>
 
-  <main class="wrap">
+  <main class="parallax-main">
 
-    <section>
-      <div class="project">
-        <h3>atlas skies</h3>
+    <section class="p-hero" style="--img:url('images/projects/atlas-skies.jpg')">
+      <div class="p-title">
+        <h2>atlas skies</h2>
+        <span>When will that plane land?</span>
+      </div>
+    </section>
+    <section class="p-body">
+      <div class="wrap">
         <p>Predicts when planes flying to the Canary Islands will land, using their live position data. It shows them on a map of Morocco and the Canaries. On a day it hadn't seen, it was off by about a minute on average.</p>
         <img class="shot" src="images/projects/atlas-skies.jpg" alt="Dark map of Morocco and the Canary Islands with aircraft arrows and a list of predicted landing times" loading="lazy">
         <p class="meta">Python · scikit-learn · ADS-B · SVG · GitHub Actions</p>
         <a href="https://github.com/ayouz0/atlas-skies">GitHub →</a>
       </div>
-      <div class="project">
-        <h3>flaky-or-real</h3>
+    </section>
+
+    <section class="p-hero" style="--img:url('images/projects/flaky-or-real.jpg')">
+      <div class="p-title">
+        <h2>flaky-or-real</h2>
+        <span>Real bug or flaky test?</span>
+      </div>
+    </section>
+    <section class="p-body">
+      <div class="wrap">
         <p>When a test fails, it tells you if it's probably a real bug or just a flaky test. I made the dataset myself by running a flaky test suite many times, with and without bugs I added on purpose.</p>
         <img class="shot" src="images/projects/flaky-or-real.jpg" alt="Histogram of the model's flaky score for real bugs and flaky tests, with the probably-flaky threshold" loading="lazy">
         <p class="meta">Python · scikit-learn · TypeScript · Vitest · GitHub Actions</p>
         <a href="https://github.com/ayouz0/flaky-or-real">GitHub →</a>
       </div>
-      <div class="project">
-        <h3>honeypot-lab</h3>
+    </section>
+
+    <section class="p-hero" style="--img:url('images/projects/honeypot-lab.jpg')">
+      <div class="p-title">
+        <h2>honeypot-lab</h2>
+        <span>A fake server for real attackers</span>
+      </div>
+    </section>
+    <section class="p-body">
+      <div class="wrap">
         <p>A fake SSH server that lets attackers log in and records what they type without running anything. A Grafana dashboard shows the logins, passwords and commands. It runs in Docker, and there's Terraform to deploy it on Oracle Cloud.</p>
         <img class="shot" src="images/projects/honeypot-lab.jpg" alt="Grafana dashboard of the honeypot: login attempts, session tags, top passwords and live commands" loading="lazy">
         <p class="meta">Python · asyncssh · Docker · Grafana · Loki · Prometheus · Terraform · OCI · GitHub Actions</p>
         <a href="https://github.com/ayouz0/honeypot-lab">GitHub →</a>
       </div>
-      <div class="project">
-        <h3>snapdiff</h3>
+    </section>
+
+    <section class="p-hero" style="--img:url('images/projects/snapdiff.jpg')">
+      <div class="p-title">
+        <h2>snapdiff</h2>
+        <span>Catch UI changes before they ship</span>
+      </div>
+    </section>
+    <section class="p-body">
+      <div class="wrap">
         <p>Takes screenshots of a website with Playwright and compares them to approved ones, so you catch UI changes before they ship. You review the differences on a small web page and approve or reject them.</p>
         <img class="shot" src="images/projects/snapdiff.jpg" alt="snapdiff review page showing a baseline, the current screenshot with the changes boxed in red, and the pixel diff" loading="lazy">
         <p class="meta">TypeScript · Playwright · pixelmatch · Node.js · GitHub Actions</p>
         <a href="https://github.com/ayouz0/snapdiff">GitHub →</a>
       </div>
+    </section>
+
+    <section class="p-body">
+      <div class="wrap">
+        <h2>Older projects</h2>
       <div class="project">
         <h3>Incident Lifecycle Manager</h3>
         <p>A platform for tracking incidents from when they're reported to when they're resolved.</p>
@@ -82,6 +116,7 @@
         <p>A small Bash-like shell in C, with processes and pipes.</p>
         <p class="meta">C · processes · pipes</p>
         <a href="https://github.com/ayouz0/msh">GitHub →</a>
+      </div>
       </div>
     </section>
   </main>
